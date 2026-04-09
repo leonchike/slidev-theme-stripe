@@ -1,0 +1,32 @@
+{
+  "name": "slidev-theme-stripe",
+  "version": "0.1.0",
+  "description": "Stripe-inspired theme for Slidev — dark navy covers, gradient accents, metric cards, data-dense layouts for internal analytics and engineering slides",
+  "license": "MIT",
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "slidev": ">=0.48.0"
+  },
+  "slidev": {
+    "colorSchema": "light",
+    "defaults": {
+      "fonts": {
+        "sans": "Inter",
+        "serif": "Inter",
+        "mono": "JetBrains Mono"
+      },
+      "highlighter": "shiki"
+    }
+  },
+  "scripts": {
+    "dev": "slidev example.md",
+    "build": "slidev build example.md"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^0.48.0"
+  }
+}
