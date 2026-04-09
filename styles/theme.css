@@ -57,15 +57,20 @@
 
 }
 
-/* Override Slidev's bg-main shortcut (UnoCSS: bg-white dark:bg-[#121212])
-   applied on #slide-content. The @apply directive in SlideContainer.vue
-   generates `.bg-main { background-color: white }`. We override both the
-   utility class and the element directly so the theme background fills
-   the full viewport regardless of CSS load order. */
+/* Override Slidev's default white background at every level of the DOM
+   hierarchy so the theme background fills the full viewport.
+
+   #slide-content gets bg-white from @apply bg-main in SlideContainer.vue.
+   #slideshow > div is the absolute-positioned wrapper (height: 100%).
+   .slidev-page is the slide component root (no explicit height).
+   All need the theme background as fallback. */
 #slide-content,
-#slide-content.bg-main,
 #slide-content.slidev-slide-content,
 .slidev-slide-content {
+  background-color: var(--st-bg-light) !important;
+}
+
+#slideshow > div {
   background-color: var(--st-bg-light) !important;
 }
 
